@@ -1,0 +1,44 @@
+apply plugin: "com.android.application"
+
+android {
+    namespace "com.keneni.sentinel"
+    compileSdk 37
+
+    defaultConfig {
+        applicationId "com.keneni.sentinel"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Pin to versions available in the local Gradle cache so the build
+// also works offline.
+configurations.all {
+    resolutionStrategy {
+        force "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0"
+        force "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0"
+        force "org.jetbrains.kotlin:kotlin-stdlib:2.2.10"
+    }
+}
+
+// The shared UI lives in ../../app (single source for PC + Android).
+// Copy it into assets at build time; generated assets are gitignored.
+tasks.register("copySharedUi", Copy) {
+    from("../../app") {
+        include "index.html", "styles.css", "app.js"
+    }
+    into("src/main/assets")
+}
+preBuild.dependsOn("copySharedUi")
