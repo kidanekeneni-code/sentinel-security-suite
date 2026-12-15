@@ -59,7 +59,7 @@ class MainActivity : Activity() {
             "android.permission.QUERY_ALL_PACKAGES" to "Sees all installed apps"
         )
         private const val EICAR_SHA256 =
-            "275a021bbfb6489e54d471899f7db9e1663fc695ec2fe2a2c4538aabf651fd0f"
+            "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
