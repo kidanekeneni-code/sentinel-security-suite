@@ -1,0 +1,19 @@
+// Top-level build file (buildscript classpath style, works offline
+// with the cached Android Gradle Plugin).
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:9.4.1"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
