@@ -445,6 +445,23 @@ if (typeof document !== "undefined") {
       }
       state.orbState = checks.some(c => c.status === "fail" && (c.severity === "HIGH" || c.severity === "CRITICAL"))
         ? "alert" : checks.some(c => c.status === "fail") ? "problem" : "idle";
+      if (!isAndroid()) {
+        // Merge server-side history (scans/transfers recorded by the
+        // desktop service) into the local activity history.
+        try {
+          const server = await api("/api/history");
+          const seen = new Set(state.history.map(h => h.t + "|" + h.title));
+          for (const h of server.history || []) {
+            if (!seen.has(h.t + "|" + h.title)) {
+              state.history.push({ t: h.t, kind: h.kind, title: h.title,
+                                   detail: h.detail, level: "INFO" });
+            }
+          }
+          state.history.sort((a, b) => b.t - a.t);
+          state.history = state.history.slice(0, 200);
+          store.set("history", state.history);
+        } catch (e) { /* local history still works */ }
+      }
     } catch (e) {
       state.error = String(e && e.message || e);
       state.orbState = "problem";
@@ -729,6 +746,7 @@ if (typeof document !== "undefined") {
       esc(scan.name) + " · " + formatBytes(scan.size) + " · " + esc(scan.type || "file") +
       "</p></div>" + tag(v.level) + "</div>" +
       '<p style="font-size:15px;margin-bottom:12px"><b>' + esc(v.label) + ".</b> " +
+      (scan.knownHashLabel ? esc(scan.knownHashLabel) + ". " : "") +
       (v.level === "INFO" ? "This is not a guarantee the file is safe — Sentinel checks traits and known test signatures, it is not a full antivirus."
         : "Do not open it until you trust where it came from. Sentinel never deletes automatically — you decide.") + "</p>" +
       '<div class="kv"><div class="item"><span>SHA-256</span><strong class="mono">' + esc(scan.sha256 || NA) + "</strong></div>" +
