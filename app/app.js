@@ -909,7 +909,7 @@ if (typeof document !== "undefined") {
     // rotating rings (the reference torus feel)
     for (let i = 0; i < 7; i++) {
       const tilt = 0.32 + i * 0.09;
-      const r = 128 + Math.sin(orbAngle * 2 + i) * 7;
+      const r = 152 + Math.sin(orbAngle * 2 + i) * 7;
       ctx.beginPath();
       ctx.ellipse(cx, cy, r, r * tilt, orbAngle * (i % 2 ? -1 : 1) + i * 0.45, 0, Math.PI * 2);
       ctx.strokeStyle = "rgba(255,255,255," + (0.13 + i * 0.07) + ")";
@@ -920,13 +920,13 @@ if (typeof document !== "undefined") {
     const sphere = ctx.createRadialGradient(cx - 34, cy - 42, 12, cx, cy, 96);
     sphere.addColorStop(0, "#ffffff"); sphere.addColorStop(0.45, "#c9c9c6");
     sphere.addColorStop(0.8, "#5a5a58"); sphere.addColorStop(1, "#171717");
-    ctx.beginPath(); ctx.arc(cx, cy, 88, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.arc(cx, cy, 104, 0, Math.PI * 2);
     ctx.fillStyle = sphere; ctx.fill();
     // speckle on sphere, rotating
-    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, 88, 0, Math.PI * 2); ctx.clip();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, 104, 0, Math.PI * 2); ctx.clip();
     for (let i = 0; i < 46; i++) {
       const a = orbAngle * 1.6 + i * 2.39996;
-      const rr = 14 + (i * 37) % 68;
+      const rr = 16 + (i * 37) % 82;
       const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr * 0.72;
       ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(8,8,8,.35)"; ctx.fill();
