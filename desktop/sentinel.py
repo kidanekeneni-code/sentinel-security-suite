@@ -36,7 +36,7 @@ NA = None  # JSON null -> UI shows "Not available"
 
 # EICAR anti-malware test file (harmless industry test signature).
 KNOWN_TEST_HASHES = {
-    "275a021bbfb6489e54d471899f7db9e1663fc695ec2fe2a2c4538aabf651fd0f":
+    "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f":
         "EICAR test signature (harmless test file)",
 }
 RISKY_PERMISSIONS = {
@@ -412,14 +412,21 @@ def apk_info(path):
                     break
             if "AndroidManifest.xml" in names:
                 strings = utf16_strings(z.read("AndroidManifest.xml"))
-                perms = sorted({s for s in strings if s.startswith("android.permission.")})
+                # Binary-manifest strings carry a length prefix character,
+                # so search inside each string instead of matching whole.
+                perms = sorted({m.group(0) for s in strings
+                                for m in re.finditer(r"android\.permission\.[A-Z_]+", s)})
                 info["permissions"] = perms
                 info["risky"] = [{"permission": p, "label": RISKY_LABELS[p]}
                                   for p in perms if p in RISKY_PERMISSIONS]
                 for s in strings:
-                    if re.fullmatch(r"[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*){2,}", s) \
-                            and not s.startswith("android."):
-                        info["package"] = s
+                    m = re.search(r"[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*){2,}", s)
+                    if m and not m.group(0).startswith("android."):
+                        info["package"] = m.group(0)
+                        break
+                for s in strings:
+                    if re.fullmatch(r"\d+\.\d+(\.\d+)?", s.strip()):
+                        info["version"] = s.strip()
                         break
     except Exception:
         return NA
