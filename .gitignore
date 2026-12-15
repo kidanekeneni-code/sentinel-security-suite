@@ -1,0 +1,28 @@
+# Secrets — never commit
+*.keystore
+*.jks
+keystore.properties
+local.properties
+.env
+*.env
+
+# Build output
+build/
+**/build/
+.gradle/
+*.apk
+*.aab
+__pycache__/
+node_modules/
+
+# Generated Android assets (copied from ../../app at build time)
+android/app/src/main/assets/
+
+# Local Sentinel data
+.sentinel/
+sentinel-history.json
+
+# OS / editor
+.DS_Store
+.idea/
+*.iml
