@@ -2,7 +2,7 @@ apply plugin: "com.android.application"
 
 android {
     namespace "com.keneni.sentinel"
-    compileSdk 37
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.keneni.sentinel"
