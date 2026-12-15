@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sentinel — Monitor. Diagnose. Protect. Guide.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" aria-label="Main">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div><strong>Sentinel</strong><span id="platformLabel">Device security</span></div>
+    </div>
+    <nav id="sideNav" class="side-nav"></nav>
+    <div class="side-foot">
+      <div class="side-device">
+        <div class="avatar" aria-hidden="true" id="deviceInitial">S</div>
+        <div><strong id="deviceName">This device</strong><span id="deviceSub">Checking…</span></div>
+      </div>
+      <p class="honest-note">Not a full antivirus.<br>Real data only — never invented.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title-block">
+        <h1 id="screenTitle">Sentinel</h1>
+        <p id="screenSub">Monitor. Diagnose. Protect. Guide.</p>
+      </div>
+      <div class="top-actions">
+        <label class="search-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Search devices, apps…" aria-label="Search">
+        </label>
+        <button class="pill-btn dark" id="refreshBtn" type="button">Refresh checks</button>
+      </div>
+    </header>
+    <section id="screen" class="screen" aria-live="polite"></section>
+    <footer class="foot">Sentinel 1.0.0 · Offline-first · No account · Data stays on this device</footer>
+  </main>
+</div>
+
+<nav id="bottomNav" class="bottom-nav" aria-label="Main"></nav>
+<div id="sheet" class="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
